@@ -1,0 +1,50 @@
+% ERD in textbook (Elmasri/Navathe) notation. Compile: tectonic erd.tex
+% Double line = total participation. Double box / double diamond = weak entity
+% and its identifying relationship. Underline = key. Dashed = derived attribute.
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{shapes.geometric}
+\newcommand{\ent}[2]{\begin{tabular}{@{}l@{}}\multicolumn{1}{@{}c@{}}{\textbf{#1}}\\\hline #2\end{tabular}}
+\begin{document}
+\begin{tikzpicture}[x=0.6in,y=0.62in,font=\small,line width=0.9pt,
+  ent/.style={draw,line width=0.9pt,fill=white,inner sep=4pt,align=left},
+  rel/.style={draw,line width=0.9pt,diamond,aspect=2,fill=blue!6,inner sep=1.5pt,font=\small},
+  att/.style={draw,line width=0.9pt,ellipse,inner sep=1.5pt,font=\small},
+  tot/.style={double,double distance=2.2pt,line width=0.8pt},
+  lab/.style={font=\scriptsize\bfseries,fill=white,inner sep=1.5pt}]
+
+\node[ent] (U) at (0,7.2) {\ent{User}{\underline{user\_id}\\ email\\ display\_name}};
+\node[ent] (H) at (6,7.2) {\ent{Home}{\underline{home\_id}\\ name}};
+\node[ent] (CR) at (0,3.6) {\ent{Control Request}{\underline{request\_id}\\ requested\_state\\ requested\_at}};
+\node[ent] (R) at (6,3.6) {\ent{Room}{\underline{room\_id}\\ name}};
+\node[ent] (B) at (12,3.6) {\ent{Switchboard}{\underline{board\_id}\\ hardware\_code\\ name\\ \textit{channel\_count} (derived)}};
+\node[ent] (A) at (6,0) {\ent{Appliance}{\underline{appliance\_id}\\ name\\ type}};
+\node[ent,double,double distance=2pt] (S) at (12,-0.4) {\ent{Switch}{\underline{\smash{channel\_no}} (partial key)\\ label\\ is\_enabled\\ last\_confirmed\_state\\ last\_confirmed\_at}};
+
+\node[rel] (mo) at (3,7.2) {member\_of};
+\node[att] (al) at (3,8.2) {access\_level};
+\node[rel] (rb) at (0,5.5) {requested\_by};
+\node[rel] (hr) at (6,5.5) {has\_room};
+\node[rel] (tg) at (3,3.6) {targets};
+\node[rel] (cu) at (3,5.45) {can\_use};
+\node[rel] (hb) at (9,3.6) {has\_board};
+\node[rel] (li) at (6,1.8) {located\_in};
+\node[rel,double,double distance=1.5pt] (hs) at (12,1.65) {has\_switch};
+\node[rel] (at) at (9,0) {assigned\_to};
+\node[att] (aat) at (9,0.9) {assigned\_at};
+\node[rel] (ao) at (6,-1.6) {acts\_on};
+
+\draw (al) -- (mo); \draw (aat) -- (at);
+\draw (U) -- node[lab,pos=.25]{M} (mo);   \draw (mo) -- node[lab,pos=.75]{N} (H);
+\draw (H) -- node[lab,pos=.25]{1} (hr);   \draw[tot] (hr) -- node[lab,pos=.75]{N} (R);
+\draw (R) -- node[lab,pos=.25]{1} (hb);   \draw[tot] (hb) -- node[lab,pos=.75]{N} (B);
+\draw (B) -- node[lab,pos=.25]{1} (hs);   \draw[tot] (hs) -- node[lab,pos=.75]{N} (S);
+\draw (R) -- node[lab,pos=.25]{1} (li);   \draw[tot] (li) -- node[lab,pos=.75]{N} (A);
+\draw (A) -- node[lab,pos=.25]{1} (at);   \draw (at) -- node[lab,pos=.75]{1} (S);
+\draw (U) -- node[lab,pos=.25]{1} (rb);   \draw[tot] (rb) -- node[lab,pos=.75]{N} (CR);
+\draw[tot] (CR) -- node[lab,pos=.25]{N} (tg); \draw (tg) -- node[lab,pos=.75]{1} (R);
+\draw (U.south east) -- node[lab,pos=.3]{M} (cu); \draw (cu) -- node[lab,pos=.7]{N} (R.north west);
+\draw[tot,line join=miter] (CR.south) -- (0,-1.6) -- node[lab,pos=.5]{N} (ao.west);
+\draw (ao.east) -- (12,-1.6) -- node[lab,pos=.5]{1} (S.south);
+\end{tikzpicture}
+\end{document}

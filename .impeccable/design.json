@@ -1,0 +1,405 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-22T15:02:31+00:00",
+  "title": "Design System: Smart Home Control System",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Switchboard Green",
+        "canonical": "#1E6B56",
+        "tonalRamp": [
+          "#001108",
+          "#002D20",
+          "#094B3B",
+          "#276B58",
+          "#4B8F7A",
+          "#77B39F",
+          "#A3D8C5",
+          "#CDFBEA"
+        ]
+      },
+      "primary-container": {
+        "role": "primary",
+        "displayName": "Pale Leaf",
+        "canonical": "#CDE8DB",
+        "tonalRamp": [
+          "#001108",
+          "#0B3A2C",
+          "#1D4B3D",
+          "#1E6B56",
+          "#4B8F7A",
+          "#84D3B5",
+          "#CDE8DB",
+          "#C9EEDD"
+        ]
+      },
+      "on-primary-container": {
+        "role": "primary",
+        "displayName": "Deep Forest",
+        "canonical": "#0B3A2C"
+      },
+      "secondary": {
+        "role": "secondary",
+        "displayName": "Muted Sage Green",
+        "canonical": "#4B6359",
+        "tonalRamp": [
+          "#030E09",
+          "#182822",
+          "#32453D",
+          "#4D635A",
+          "#6F877C",
+          "#95ABA1",
+          "#BCD0C7",
+          "#E2F3EC"
+        ]
+      },
+      "secondary-container": {
+        "role": "secondary",
+        "displayName": "Muted Sage Green Container",
+        "canonical": "#D7E6DE"
+      },
+      "error": {
+        "role": "error",
+        "displayName": "Fault Red",
+        "canonical": "#B3261E",
+        "tonalRamp": [
+          "#2C0000",
+          "#530000",
+          "#7C0304",
+          "#A7261E",
+          "#D24E41",
+          "#F47C6C",
+          "#FFA899",
+          "#FFD1C3"
+        ]
+      },
+      "sage-ground": {
+        "role": "neutral",
+        "displayName": "Sage Ground",
+        "canonical": "#F1F4F0",
+        "tonalRamp": [
+          "#0B100E",
+          "#131A17",
+          "#1B2420",
+          "#2B3631",
+          "#DAE2DD",
+          "#E3E9E5",
+          "#EDF1EE",
+          "#F1F4F0"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#FFFFFF"
+      },
+      "surface-container": {
+        "role": "neutral",
+        "displayName": "Mist Container",
+        "canonical": "#EDF1EE",
+        "tonalRamp": [
+          "#0B100E",
+          "#131A17",
+          "#1B2420",
+          "#222C28",
+          "#DAE2DD",
+          "#E3E9E5",
+          "#EDF1EE",
+          "#F7F9F6"
+        ]
+      },
+      "on-surface": {
+        "role": "neutral",
+        "displayName": "Ink Green",
+        "canonical": "#15211C",
+        "tonalRamp": [
+          "#15211C",
+          "#233029",
+          "#4B5B54",
+          "#7D8E86",
+          "#D5DED8",
+          "#DAE2DD",
+          "#EDF1EE",
+          "#F7F9F6"
+        ]
+      },
+      "on-surface-variant": {
+        "role": "neutral",
+        "displayName": "Moss Grey",
+        "canonical": "#4B5B54"
+      },
+      "outline": {
+        "role": "neutral",
+        "displayName": "Lichen",
+        "canonical": "#7D8E86"
+      },
+      "outline-variant": {
+        "role": "neutral",
+        "displayName": "Hairline Sage",
+        "canonical": "#D5DED8"
+      },
+      "inverse-surface": {
+        "role": "neutral",
+        "displayName": "Night Panel",
+        "canonical": "#233029"
+      },
+      "status-pending": {
+        "role": "status",
+        "displayName": "Amber Wait",
+        "canonical": "#8A5300",
+        "tonalRamp": [
+          "#1D0300",
+          "#3D1900",
+          "#5F3400",
+          "#835009",
+          "#AA7334",
+          "#CC9964",
+          "#EFC192",
+          "#FFE6BD"
+        ]
+      },
+      "status-confirmed": {
+        "role": "status",
+        "displayName": "Confirmed Green",
+        "canonical": "#1E6B56"
+      },
+      "status-failed": {
+        "role": "status",
+        "displayName": "Fault Red",
+        "canonical": "#B3261E"
+      },
+      "status-unconfirmed": {
+        "role": "status",
+        "displayName": "Slate Unknown",
+        "canonical": "#4D5870",
+        "tonalRamp": [
+          "#060B16",
+          "#1D2433",
+          "#374053",
+          "#535E74",
+          "#758099",
+          "#9AA5BB",
+          "#C1CBDF",
+          "#E6EFFF"
+        ]
+      },
+      "dark-primary": {
+        "role": "primary",
+        "displayName": "Mint Signal (dark)",
+        "canonical": "#84D3B5"
+      },
+      "dark-ground": {
+        "role": "neutral",
+        "displayName": "Night Sage Ground (dark)",
+        "canonical": "#0E1412"
+      },
+      "dark-surface": {
+        "role": "neutral",
+        "displayName": "Night Surface (dark)",
+        "canonical": "#161E1B"
+      }
+    },
+    "typographyMeta": {
+      "headline-medium": {
+        "displayName": "Headline Medium",
+        "purpose": "App name on sign-in only."
+      },
+      "title-large": {
+        "displayName": "Title Large",
+        "purpose": "App bar and dialog titles."
+      },
+      "title-medium": {
+        "displayName": "Title Medium",
+        "purpose": "Section titles and empty-state titles."
+      },
+      "title-small": {
+        "displayName": "Title Small",
+        "purpose": "Row tile titles. 700 for appliance names on control tiles."
+      },
+      "body-large": {
+        "displayName": "Body Large",
+        "purpose": "Field input, hints, read-only values, dropdowns."
+      },
+      "body-medium": {
+        "displayName": "Body Medium",
+        "purpose": "Running text, snackbar and dialog content."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Subtitles, helpers, errors, footnotes in Moss Grey."
+      },
+      "label-large": {
+        "displayName": "Label Large",
+        "purpose": "Button text and the control tile state word."
+      },
+      "label-medium": {
+        "displayName": "Label Medium",
+        "purpose": "Bold field labels above controls, KeyValue labels, Open link."
+      },
+      "label-small": {
+        "displayName": "Label Small",
+        "purpose": "Tags and bottom-nav labels."
+      },
+      "mono-data": {
+        "displayName": "Mono Data",
+        "purpose": "Hardware codes, channel codes, request numbers only."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "tile-state",
+        "value": "220ms cubic-bezier(0.215, 0.61, 0.355, 1)",
+        "purpose": "Control tile color and border change (Curves.easeOutCubic). Zero under reduce motion."
+      },
+      {
+        "name": "page-transition",
+        "value": "FadeForwardsPageTransitionsBuilder",
+        "purpose": "Android route transitions."
+      },
+      {
+        "name": "skeleton-pulse",
+        "value": "1100ms reverse-repeat, opacity 0.55 to 0.90",
+        "purpose": "Loading placeholders. Static at 0.8 under reduce motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "content-max",
+        "value": "600px"
+      },
+      {
+        "name": "tile-grid-3col",
+        "value": "520px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Filled deep green action, 52dp, full width in forms and pinned areas.",
+      "html": "<button class=\"ds-btn-primary\">Sign in</button>",
+      "css": ".ds-btn-primary{font-family:'Atkinson Hyperlegible Next',sans-serif;background:#1E6B56;color:#FFFFFF;min-height:52px;width:100%;padding:0 24px;border:none;border-radius:12px;font-size:15px;font-weight:700;letter-spacing:0.1px;cursor:pointer;transition:background .15s}.ds-btn-primary:hover{background:#276B58;filter:brightness(1.06)}.ds-btn-primary:focus-visible{outline:2px solid #15211C;outline-offset:2px}.ds-btn-primary:active{filter:brightness(.92)}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined green, 1.5dp stroke, same size as primary.",
+      "html": "<button class=\"ds-btn-secondary\">Try again</button>",
+      "css": ".ds-btn-secondary{font-family:'Atkinson Hyperlegible Next',sans-serif;background:transparent;color:#1E6B56;min-height:52px;padding:0 24px;border:1.5px solid #1E6B56;border-radius:12px;font-size:15px;font-weight:700;letter-spacing:0.1px;cursor:pointer;transition:background .15s}.ds-btn-secondary:hover{background:rgba(30,107,86,.08)}.ds-btn-secondary:focus-visible{outline:2px solid #1E6B56;outline-offset:2px}.ds-btn-secondary:active{background:rgba(30,107,86,.14)}"
+    },
+    {
+      "name": "Destructive Button",
+      "kind": "button",
+      "refersTo": "button-destructive",
+      "description": "Outlined error red for removals.",
+      "html": "<button class=\"ds-btn-destructive\">Remove member</button>",
+      "css": ".ds-btn-destructive{font-family:'Atkinson Hyperlegible Next',sans-serif;background:transparent;color:#B3261E;min-height:52px;padding:0 24px;border:1.5px solid rgba(179,38,30,.7);border-radius:12px;font-size:15px;font-weight:700;cursor:pointer}.ds-btn-destructive:hover{background:rgba(179,38,30,.08)}.ds-btn-destructive:focus-visible{outline:2px solid #B3261E;outline-offset:2px}"
+    },
+    {
+      "name": "Labeled Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Bold label above a white 10dp field. Focus is a 2dp green border.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Email</span><input class=\"ds-field-input\" placeholder=\"resident@example.com\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:6px;font-family:'Atkinson Hyperlegible Next',sans-serif;}.ds-field-label{font-size:13px;font-weight:700;letter-spacing:0.1px;color:#15211C}.ds-field-input{font-family:'Atkinson Hyperlegible Next',sans-serif;font-size:16px;line-height:24px;padding:14px;background:#FFFFFF;color:#15211C;border:1px solid #D5DED8;border-radius:10px;outline:none}.ds-field-input::placeholder{color:#4B5B54}.ds-field-input:hover{border-color:#7D8E86}.ds-field-input:focus-visible{border:2px solid #1E6B56;padding:13px}"
+    },
+    {
+      "name": "Bottom Navigation",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Four tabs, white bar, 68dp, sage pill on the selected tab.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item\"><span class=\"ds-nav-ic\"></span>Homes</a><a class=\"ds-nav-item is-on\" aria-current=\"page\"><span class=\"ds-nav-ic\"></span>Rooms</a><a class=\"ds-nav-item\"><span class=\"ds-nav-ic\"></span>Activity</a><a class=\"ds-nav-item\"><span class=\"ds-nav-ic\"></span>Setup</a></nav>",
+      "css": ".ds-nav{display:flex;height:68px;background:#FFFFFF;font-family:'Atkinson Hyperlegible Next',sans-serif;}.ds-nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600;letter-spacing:.2px;color:#4B5B54;cursor:pointer;text-decoration:none}.ds-nav-ic{width:56px;height:30px;border-radius:999px;display:block}.ds-nav-item.is-on{color:#15211C;font-weight:700}.ds-nav-item.is-on .ds-nav-ic{background:#D7E6DE}.ds-nav-item:hover .ds-nav-ic{background:rgba(75,99,89,.10)}.ds-nav-item:focus-visible{outline:2px solid #1E6B56;outline-offset:-2px}"
+    },
+    {
+      "name": "Status Tags",
+      "kind": "chip",
+      "refersTo": "status-tag-confirmed",
+      "description": "Pill tags, always icon plus word plus color.",
+      "html": "<span class=\"ds-tag ds-tag-pending\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M6 2v6h.01L6 8.01 10 12l-4 4 .01.01H6V22h12v-5.99h-.01L18 16l-4-4 4-3.99-.01-.01H18V2H6zm10 14.5V20H8v-3.5l4-4 4 4zm-4-5-4-4V4h8v3.5l-4 4z\"/></svg>Pending</span> <span class=\"ds-tag ds-tag-confirmed\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M16.59 7.58 10 14.17l-3.59-3.58L5 12l5 5 8-8zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z\"/></svg>Confirmed</span> <span class=\"ds-tag ds-tag-failed\">Failed</span> <span class=\"ds-tag ds-tag-unconfirmed\">Unconfirmed</span>",
+      "css": ".ds-tag{font-family:'Atkinson Hyperlegible Next',sans-serif;display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.2px}.ds-tag-pending{background:#FCEBCB;color:#8A5300}.ds-tag-confirmed{background:#D7EDE2;color:#1E6B56}.ds-tag-failed{background:#F9DEDC;color:#B3261E}.ds-tag-unconfirmed{background:#E4E8F0;color:#4D5870}"
+    },
+    {
+      "name": "Panel with Rows",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "White 14dp panel, hairline border, inset dividers, Open link trailing.",
+      "html": "<div class=\"ds-panel\"><a class=\"ds-row\"><span class=\"ds-row-t\">Living Room<small>2 switchboards</small></span><span class=\"ds-open\">Open ›</span></a><a class=\"ds-row\"><span class=\"ds-row-t\">Kitchen<small>1 switchboard</small></span><span class=\"ds-open\">Open ›</span></a></div>",
+      "css": ".ds-panel{font-family:'Atkinson Hyperlegible Next',sans-serif;background:#FFFFFF;border:1px solid #D5DED8;border-radius:14px;overflow:hidden;max-width:380px}.ds-row{display:flex;align-items:center;min-height:60px;padding:12px 16px;box-sizing:border-box;cursor:pointer;color:#15211C}.ds-row{position:relative}.ds-row+.ds-row::before{content:'';position:absolute;top:0;left:16px;right:0;height:1px;background:#D5DED8}.ds-row:hover{background:rgba(21,33,28,.04)}.ds-row:focus-visible{outline:2px solid #1E6B56;outline-offset:-2px}.ds-row-t{flex:1;display:flex;flex-direction:column;font-size:15px;font-weight:600}.ds-row-t small{margin-top:2px;font-size:13px;font-weight:400;color:#4B5B54}.ds-open{font-size:13px;font-weight:700;color:#1E6B56}"
+    },
+    {
+      "name": "Room Control Tile",
+      "kind": "custom",
+      "refersTo": "control-tile-pending",
+      "description": "Signature tile: OFF white, Pending amber border with spinner and locked, ON Pale Leaf fill.",
+      "html": "<div class=\"ds-tiles\"><button class=\"ds-tile\"><span class=\"ds-tile-top\"><span class=\"ds-code\">S1</span><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1-.85.6V16h-4v-2.3l-.85-.6A4.997 4.997 0 0 1 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1z\"/></svg></span><span class=\"ds-tile-name\">Ceiling Light</span><span class=\"ds-tile-state\">OFF<span class=\"ds-sw\"></span></span></button><button class=\"ds-tile is-pending\" aria-disabled=\"true\"><span class=\"ds-tile-top\"><span class=\"ds-code\">S2</span><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1-.85.6V16h-4v-2.3l-.85-.6A4.997 4.997 0 0 1 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1z\"/></svg></span><span class=\"ds-tile-name\">Fan</span><span class=\"ds-tile-state\">Pending ON<span class=\"ds-spin\"></span></span></button><button class=\"ds-tile is-on\"><span class=\"ds-tile-top\"><span class=\"ds-code\">S4</span><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1-.85.6V16h-4v-2.3l-.85-.6A4.997 4.997 0 0 1 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1z\"/></svg></span><span class=\"ds-tile-name\">Lamp</span><span class=\"ds-tile-state\">ON<span class=\"ds-sw on\"></span></span></button></div>",
+      "css": ".ds-tiles{display:grid;grid-template-columns:repeat(2,170px);gap:12px}.ds-tile{font-family:'Atkinson Hyperlegible Next',sans-serif;display:flex;flex-direction:column;text-align:left;aspect-ratio:1.3;padding:12px 10px 10px 14px;background:#FFFFFF;color:#15211C;border:1px solid #D5DED8;border-radius:16px;cursor:pointer;transition:background .22s cubic-bezier(.215,.61,.355,1),border-color .22s cubic-bezier(.215,.61,.355,1)}.ds-tile:hover{background:#F7F9F6}.ds-tile:focus-visible{outline:2px solid #1E6B56;outline-offset:2px}.ds-tile-top{display:flex;justify-content:space-between;align-items:center;opacity:.85}.ds-code{font-family:'Atkinson Hyperlegible Mono',monospace;font-variant-numeric:tabular-nums;font-size:12px;font-weight:500}.ds-tile-name{flex:1;margin-top:4px;font-size:15px;font-weight:700}.ds-tile-state{display:flex;align-items:center;justify-content:space-between;height:40px;font-size:15px;font-weight:700;color:#4B5B54}.ds-sw{width:44px;height:26px;border-radius:999px;background:#DAE2DD;border:2px solid #7D8E86;box-sizing:border-box}.ds-sw.on{background:#1E6B56;border-color:#1E6B56}.ds-tile.is-pending{border:1.5px solid #8A5300;cursor:default}.ds-tile.is-pending .ds-tile-state{color:#8A5300}.ds-spin{width:20px;height:20px;margin-right:10px;border-radius:50%;border:2.4px solid #FCEBCB;border-top-color:#8A5300;box-sizing:border-box;animation:ds-spin 1s linear infinite}.ds-tile.is-on{background:#CDE8DB;border-color:#CDE8DB;color:#0B3A2C}.ds-tile.is-on .ds-tile-state{color:#0B3A2C}@keyframes ds-spin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.ds-tile{transition:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Honest Switchboard",
+    "overview": "The app is a wall panel that tells the truth. A switch shows the last state the controller confirmed. A command in flight looks different from a command that landed, and a missing acknowledgment never passes for success. Every visual decision serves that separation: restrained sage and green, one amber voice for waiting, status always spoken as an icon plus a word.\n\nThe world comes from the submitted proposal and ERD wireframes and is refined through Material 3. A light sage ground holds white surfaces with hairline borders. Deep green fills the primary action. Secondary actions are outlined in the same green. Bold labels sit above every form control. Navigation is a four-tab bottom bar: Homes, Rooms, Activity, Setup. Density is comfortable and phone-first, with 52dp buttons and fields and 60dp list rows. The whole UI sets in Atkinson Hyperlegible Next. Atkinson Hyperlegible Mono appears only where the text is data.\n\nDepth is flat. Nothing floats. Hierarchy comes from ground versus surface, hairline outlines, and tonal containers. Motion is short and functional: a 220ms ease-out-cubic state change on the control tile, a fade-forwards page transition, a skeleton pulse. All three respect the reduce-motion setting.",
+    "keyCharacteristics": [
+      "Sage ground (#F1F4F0) under white panels with 1px outline-variant hairlines.",
+      "One deep green primary for filled actions, outlined secondaries in the same green.",
+      "Status is always icon + word + color, never color alone.",
+      "Pending is an amber outline and spinner. Confirmed ON is a green container fill.",
+      "Atkinson Hyperlegible Next for all UI text. Atkinson Hyperlegible Mono for codes only.",
+      "Zero elevation everywhere. Light and dark schemes share every rule."
+    ],
+    "rules": [
+      {
+        "name": "The Never Color Alone Rule",
+        "body": "Every status carries an icon and a word as well as a color: hourglass for Pending, check-circle for Confirmed, error for Failed, question for Unconfirmed. Switch thumbs show a check when ON and a cross when OFF.",
+        "section": "colors"
+      },
+      {
+        "name": "The Status Is Not Decoration Rule",
+        "body": "The four status pairs appear only on status. Amber never marks emphasis, and Slate never styles a neutral chip.",
+        "section": "colors"
+      },
+      {
+        "name": "The Confirmed Fill Rule",
+        "body": "A green container fill means the controller confirmed ON. Requested-but-unconfirmed states never get that fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The Data In Mono Rule",
+        "body": "Mono marks machine identifiers only: hardware codes, channel codes, and request numbers. Names, states, times, and prose stay in Atkinson Hyperlegible Next.",
+        "section": "typography"
+      },
+      {
+        "name": "The Label Above Rule",
+        "body": "Every form control gets a bold label-medium label 6dp above it, as in the wireframes. Floating Material labels are not used.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Ground Rule",
+        "body": "No surface casts a shadow. To separate something, use ground versus surface, a hairline, or a tonal container.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put screens on the sage ground (#F1F4F0) and group content in white 14dp panels with 1px outline-variant borders.",
+      "Do give each form control a bold label-medium label above it, with helper text in body-small below.",
+      "Do pair every status color with its icon and its word: Pending, Confirmed, Failed, Unconfirmed.",
+      "Do show a switch as Pending (amber 1.5dp border, spinner, locked) until the controller acknowledges, and fill it Pale Leaf only on confirmed ON.",
+      "Do set hardware codes, channel codes, and request numbers in Atkinson Hyperlegible Mono with tabular figures.",
+      "Do use the Gap scale (4, 8, 12, 16, 20, 24, 32) and keep buttons and fields at 52dp.",
+      "Do keep dark theme on the same rules, swapping only to the dark-* tokens."
+    ],
+    "donts": [
+      "Don't add shadows or elevation. Depth is ground, hairline, and tonal fill.",
+      "Don't show a requested state as if it were confirmed, or color a Pending tile with the ON fill.",
+      "Don't use the status colors (amber, slate, the failed red) for emphasis or decoration.",
+      "Don't use mono for names, labels, times, or prose.",
+      "Don't use floating Material labels inside fields. The label sits above.",
+      "Don't introduce a second accent hue beside Switchboard Green."
+    ]
+  }
+}

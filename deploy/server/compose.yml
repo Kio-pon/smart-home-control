@@ -1,0 +1,108 @@
+# Smart Home Control demo server. Runs on the Oracle VM `zoosh-basys3` in ~/smarthome,
+# next to (and separate from) the Basys3 simulator. No inbound port is opened:
+# the only way in is the outbound Cloudflare tunnel.
+#
+#   db       PostgreSQL 16 with the project schema
+#   auth     Supabase Auth (sign-in, issues the JWTs)
+#   rest     PostgREST (the /rest/v1 API, row-level security applies)
+#   migrate  one-shot: applies supabase/migrations once Auth has created its tables
+#   web      Caddy: serves the Flutter web build and routes /auth/v1 and /rest/v1
+#   tunnel   Cloudflare quick tunnel; prints the public https://*.trycloudflare.com URL
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    env_file: .env
+    command: ["postgres", "-c", "shared_buffers=32MB", "-c", "max_connections=40",
+              "-c", "timezone=UTC", "-c", "work_mem=2MB"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 5s
+      retries: 20
+    mem_limit: 192m
+    networks: [internal]
+
+  auth:
+    image: supabase/auth:v2.197.0
+    restart: unless-stopped
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_API_PORT: "9999"
+      API_EXTERNAL_URL: http://localhost/auth/v1
+      GOTRUE_SITE_URL: http://localhost
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://supabase_auth_admin:${AUTH_DB_PASSWORD}@db:5432/postgres?sslmode=disable
+      GOTRUE_JWT_SECRET: ${JWT_SECRET}
+      GOTRUE_JWT_EXP: "3600"
+      GOTRUE_JWT_AUD: authenticated
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      GOTRUE_JWT_ADMIN_ROLES: service_role
+      GOTRUE_DISABLE_SIGNUP: "true"
+      GOTRUE_EXTERNAL_EMAIL_ENABLED: "true"
+      GOTRUE_MAILER_AUTOCONFIRM: "true"
+      GOTRUE_LOG_LEVEL: warn
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:9999/health"]
+      interval: 5s
+      retries: 30
+    mem_limit: 96m
+    networks: [internal]
+
+  migrate:
+    image: postgres:16-alpine
+    depends_on:
+      auth: {condition: service_healthy}
+    env_file: .env
+    entrypoint: ["sh", "/migrate.sh"]
+    volumes:
+      - ./migrate.sh:/migrate.sh:ro
+      - ./migrations:/migrations:ro
+    restart: "no"
+    mem_limit: 64m
+    networks: [internal]
+
+  rest:
+    image: postgrest/postgrest:v16.5
+    restart: unless-stopped
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      PGRST_DB_URI: postgres://authenticator:${AUTHENTICATOR_PASSWORD}@db:5432/postgres
+      PGRST_DB_SCHEMAS: public
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_JWT_SECRET: ${JWT_SECRET}
+      PGRST_SERVER_PORT: "3000"
+      PGRST_LOG_LEVEL: warn
+    mem_limit: 96m
+    networks: [internal]
+
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [auth, rest]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./web:/srv:ro
+    mem_limit: 64m
+    networks: [internal, egress]
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --protocol http2 --url http://web:80
+    depends_on: [web]
+    mem_limit: 96m
+    networks: [egress]
+
+volumes:
+  pgdata: {}
+
+networks:
+  internal:
+    internal: true
+  egress: {}

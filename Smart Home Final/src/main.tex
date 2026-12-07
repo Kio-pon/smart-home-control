@@ -1,0 +1,267 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\newcommand{\done}{\textcolor{good}{\textbf{Done}}}
+\begin{document}
+
+\begin{titlepage}
+\vspace*{30mm}
+{\sffamily\color{meta}CS/CE 355/373 Database Systems, Section L6\\Instructor: Ahsan Jawed}\par
+\vspace{6mm}
+{\sffamily\Huge\bfseries\color{acc}Smart Home Control System}\par
+\vspace{3mm}
+{\sffamily\Large\color{acc2}Final demo and submission, Group 1}\par
+\vspace{12mm}
+\begin{tabular}{@{}ll@{}}
+Azyan Ahmed & aa10287\\
+Youshae Bin Mansoor & yj09759\\
+\end{tabular}\par
+\vspace{10mm}
+{\color{meta}7 December 2026}\par
+\vfill
+{\small Stack: PostgreSQL 16 (Supabase Auth and PostgREST), Flutter web and Android.\\
+Code: \texttt{smart\_home\_control/}.\\ Schema: \texttt{supabase/migrations/}. Queries: \texttt{tool/final\_demo\_queries.sql}.}
+\end{titlepage}
+
+\section{What changed since the interim demo}
+
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Change & Why\\
+\midrule
+Snapshot columns removed & \texttt{control\_requests} no longer copies names. The log reads current names through joins in the \texttt{activity\_log} view, so every name is stored once (3NF).\\
+Simplified logging \& control & Merged logging into a single append-only \texttt{control\_requests} table (10 tables total). Toggling an appliance updates the switch and logs the request directly in one atomic ACID transaction, with no simulator delay or extra archive columns.\\
+Create account, Delete my account & Sign-up on the sign-in screen. A trigger copies the login into \texttt{users}. Delete runs one transaction and is blocked by a foreign key (\texttt{ON DELETE RESTRICT}) when the user has switch history.\\
+Live SQL log & Every button press prints a plain-English explanation, the SQL it runs, the signed-in user, and the result, in a terminal beside the app.\\
+Join-path and report queries & Part 5 walks the ERD with joins (user to access level to home, home down to appliance). Part 6 has \texttt{GROUP BY} and \texttt{HAVING} reports.\\
+Per-room access & New M:N table \texttt{room\_access}. A General member (for example a child) controls only the rooms the Admin ticks. Power members control every room and can rename the home and rooms. Only the Admin adds/deletes rooms, switchboards, and members.\\
+\bottomrule
+\end{tabularx}
+
+\section{Requirements coverage}
+
+The brief asks for three user roles, at least five functional requirements, one
+transaction screen and three setup screens. All are implemented.
+
+\begin{tabularx}{\linewidth}{@{}lXll@{}}
+\toprule
+ID & Requirement & Screens & Status\\
+\midrule
+F1 & Sign in, create account, delete account, list my homes with access level & 1, 2 & \done\\
+F2 & Create and rename a home. Add, change access of, and remove members. Pick the rooms a General member may use. The final admin stays & 3, 4 & \done\\
+F3 & Add, rename and delete rooms. Room names unique per home & 5 & \done\\
+F4 & Register a switchboard and its switches in one transaction. Delete a board & 6 & \done\\
+F5 & Rename, enable and disable switches & 7 & \done\\
+F6 & Add appliances, assign to a free switch in the same room, unassign, delete & 8 & \done\\
+F7 & Turn an appliance ON or OFF in one atomic transaction (updates switch state + logs request) & 9 & \done\\
+F8 & Activity log with room, actor, action and date filters (RLS restricts General users to their own rows) & 10 & \done\\
+\bottomrule
+\end{tabularx}
+
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Brief item & Where\\
+\midrule
+Roles & ADMIN: everything. POWER: controls every room, renames home and rooms, manages appliances. GENERAL: controls only rooms in \texttt{room\_access}, sees only their own log. Stored in \texttt{home\_members.access\_level}, checked by \texttt{require\_access} and \texttt{can\_use\_room}, and by row-level security on reads.\\
+Transaction screens & Room control (\texttt{request\_appliance}) and Switchboards (\texttt{register\_switchboard}).\\
+Setup screens & Home and members, Rooms, Switchboards, Switch setup, Appliances.\\
+\bottomrule
+\end{tabularx}
+
+\begin{center}
+\includegraphics[width=0.19\linewidth]{img/01_sign_in.png}\hfill
+\includegraphics[width=0.19\linewidth]{img/02_homes.png}\hfill
+\includegraphics[width=0.19\linewidth]{img/03_home_members.png}\hfill
+\includegraphics[width=0.19\linewidth]{img/09c_room_control_confirmed.png}\hfill
+\includegraphics[width=0.19\linewidth]{img/12_activity_log.png}\\[2mm]
+{\small\color{meta}Sign in, Homes, Home and members, Room control, Activity log.}
+\end{center}
+
+\clearpage
+\section{ERD}
+
+\begin{center}\includegraphics[width=\linewidth]{img/erd.pdf}\end{center}
+
+Notation follows the textbook. A rectangle is an entity and a diamond is a
+relationship. 1, M and N are cardinality ratios. A double line is total
+participation: every room belongs to a home, every request has an actor and a
+switch. The double box is the weak entity \textbf{Switch}. A switch has no key
+of its own. It is identified by its board plus \texttt{channel\_no}, through
+the identifying relationship \texttt{has\_switch}. \texttt{access\_level} is an
+attribute of the M:N relationship \texttt{member\_of}, because it belongs to
+the pair (user, home) and not to either side.
+
+\textbf{User to room.} \texttt{can\_use} is an M:N relationship between User
+and Room, stored in \texttt{room\_access}. It only matters for General members.
+Admin and Power reach every room through \texttt{member\_of} and \texttt{has\_room}.
+Composite foreign keys make sure the user is a member of the room's home and the
+room belongs to that same home; removing the member cascades and deletes the grants.
+
+\textbf{Cycles.} Control Request reaches Room directly (\texttt{targets}) and
+also through Switch and Switchboard (\texttt{acts\_on}). We keep \texttt{targets}
+on purpose so the activity log filters by room and the RLS visibility policy
+checks the room's home in one join. Boards never move between rooms, so the two
+paths always agree.
+
+\clearpage
+\section{Relational schema}
+
+Underline is the primary key. Arrows are foreign keys. Every foreign key is
+\texttt{ON DELETE RESTRICT} (except \texttt{room\_access} $\to$ \texttt{home\_members}, which uses \texttt{ON DELETE CASCADE}).
+
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Relation & Attributes\\
+\midrule
+users & \underline{user\_id}, email (unique), display\_name\\
+homes & \underline{home\_id}, name\\
+home\_members & \underline{home\_id}$\to$homes, \underline{user\_id}$\to$users, access\_level\\
+room\_access & \underline{user\_id}, \underline{room\_id}, home\_id. (home\_id, user\_id)$\to$home\_members ON DELETE CASCADE. (room\_id, home\_id)$\to$rooms\\
+rooms & \underline{room\_id}, home\_id$\to$homes, name\\
+switchboards & \underline{board\_id}, room\_id$\to$rooms, hardware\_code (unique), name\\
+switches & \underline{board\_id}$\to$switchboards, \underline{channel\_no}, label, is\_enabled, last\_confirmed\_state, last\_confirmed\_at\\
+appliances & \underline{appliance\_id}, room\_id$\to$rooms, name, type\\
+appliance\_assignments & \underline{appliance\_id}$\to$appliances, (board\_id, channel\_no)$\to$switches (unique), assigned\_at\\
+control\_requests & \underline{request\_id}, actor\_user\_id$\to$users, room\_id$\to$rooms, (board\_id, channel\_no)$\to$switches, requested\_state, requested\_at\\
+\bottomrule
+\end{tabularx}
+
+Mapping notes. The M:N \texttt{member\_of} became its own table with a composite
+key. The weak entity \texttt{switches} takes its owner's key into its own primary
+key. The 1:1 \texttt{assigned\_to} became a separate table, so neither side
+carries a mostly-null column. \texttt{channel\_count} is derived with
+\texttt{COUNT}, so it is not stored. Every non-key attribute depends on the whole
+key and nothing else, so all 10 tables are in 3NF.
+
+\section{SQL behind the screens}
+
+The app reads through PostgREST and writes through database functions. The live
+log turns every request into the SQL below. These are the same queries as
+Part 1 of \texttt{tool/final\_demo\_queries.sql}.
+
+\subsection{Homes: user to access level to home (F1)}
+\begin{Verbatim}
+SELECT h.home_id, h.name, m.access_level
+FROM home_members m JOIN homes h USING (home_id) JOIN users u USING (user_id)
+WHERE u.email = 'amina@example.com';
+\end{Verbatim}
+
+\subsection{User to rooms: which rooms a user can control}
+Admin and Power use every room of their home. General uses only granted rooms.
+\begin{Verbatim}
+SELECT u.display_name, h.name AS home, r.name AS room, m.access_level
+FROM users u
+JOIN home_members m ON m.user_id = u.user_id
+JOIN homes h        ON h.home_id = m.home_id
+JOIN rooms r        ON r.home_id = m.home_id
+LEFT JOIN room_access ra ON ra.user_id = u.user_id AND ra.room_id = r.room_id
+WHERE m.access_level IN ('ADMIN', 'POWER') OR ra.room_id IS NOT NULL;
+\end{Verbatim}
+
+\subsection{Rooms with counts (F3) and switchboards with a derived count (F4)}
+\begin{Verbatim}
+SELECT r.room_id, r.name,
+  (SELECT COUNT(*) FROM switchboards b WHERE b.room_id = r.room_id) AS boards,
+  (SELECT COUNT(*) FROM appliances a   WHERE a.room_id = r.room_id) AS appliances
+FROM rooms r WHERE r.home_id = 1 ORDER BY r.name;
+
+SELECT b.board_id, b.name, b.hardware_code, r.name AS room, COUNT(s.channel_no) AS channels
+FROM switchboards b JOIN rooms r USING (room_id) LEFT JOIN switches s USING (board_id)
+WHERE r.home_id = 1
+GROUP BY b.board_id, b.name, b.hardware_code, r.name ORDER BY b.name;
+\end{Verbatim}
+
+\subsection{Free, enabled switches offered for an appliance (F6)}
+\begin{Verbatim}
+SELECT s.board_id, s.channel_no, s.label
+FROM switches s JOIN switchboards b USING (board_id)
+LEFT JOIN appliance_assignments aa USING (board_id, channel_no)
+WHERE b.room_id = 2 AND s.is_enabled AND aa.appliance_id IS NULL;
+\end{Verbatim}
+
+\subsection{Room control panel (F7)}
+\begin{Verbatim}
+SELECT b.name AS board, s.channel_no, s.label, s.last_confirmed_state,
+       ap.name AS appliance, ap.type
+FROM switchboards b
+JOIN switches s ON s.board_id = b.board_id
+LEFT JOIN appliance_assignments aa ON (aa.board_id, aa.channel_no) = (s.board_id, s.channel_no)
+LEFT JOIN appliances ap ON ap.appliance_id = aa.appliance_id
+WHERE b.room_id = 1;
+\end{Verbatim}
+
+\subsection{ACID transactions: switching an appliance (F7) and registering a board (F4)}
+The function \texttt{request\_appliance(p\_appliance\_id, p\_state)} runs as one atomic transaction:
+\begin{enumerate}
+\item Check the caller's membership and room access (\texttt{require\_access} + \texttt{can\_use\_room}).
+\item Lock the target switch row with \texttt{SELECT \dots\ FOR UPDATE} so concurrent toggles serialize.
+\item Verify the switch is enabled.
+\item Insert one row into \texttt{control\_requests} and update \texttt{switches.last\_confirmed\_state} + \texttt{last\_confirmed\_at} together.
+\end{enumerate}
+Similarly, \texttt{register\_switchboard} inserts the switchboard and all $N$ switch channels together. Any error rolls back every step.
+
+\subsection{Activity log view (F8)}
+\begin{Verbatim}
+CREATE VIEW activity_log WITH (security_invoker = true) AS
+SELECT r.request_id, rm.home_id, r.room_id, r.actor_user_id,
+       COALESCE(u.display_name, 'Former member') AS actor_name, r.requested_at,
+       r.requested_state, rm.name AS room_name, r.board_id, r.channel_no,
+       b.name AS board_name, s.label AS switch_label,
+       COALESCE(ap.name, 'Unassigned') AS appliance_name
+FROM control_requests r
+LEFT JOIN users u ON u.user_id = r.actor_user_id
+JOIN rooms rm ON rm.room_id = r.room_id
+JOIN switches s ON (s.board_id, s.channel_no) = (r.board_id, r.channel_no)
+JOIN switchboards b ON b.board_id = r.board_id
+LEFT JOIN appliance_assignments aa ON (aa.board_id, aa.channel_no) = (r.board_id, r.channel_no)
+LEFT JOIN appliances ap ON ap.appliance_id = aa.appliance_id;
+\end{Verbatim}
+\texttt{security\_invoker} makes the view run with the caller's row-level
+security. A General user sees only rows where \texttt{actor\_user\_id} is their own.
+
+\subsection{Reports (Part 6)}
+\begin{Verbatim}
+SELECT rm.name AS room, COUNT(r.request_id) AS requests
+FROM rooms rm JOIN control_requests r ON r.room_id = rm.room_id
+GROUP BY rm.name HAVING COUNT(r.request_id) > 2 ORDER BY requests DESC;
+\end{Verbatim}
+
+\subsection{Rules the database enforces}
+\begin{tabularx}{\linewidth}{@{}Xl@{}}
+\toprule
+Rule & Enforced by\\
+\midrule
+Room names unique per home (case-insensitive) & unique index \texttt{rooms\_home\_name\_uq}\\
+Hardware code format & \texttt{CHECK} constraint on \texttt{switchboards}\\
+Appliance and switch in the same room & trigger \texttt{appliance\_assignments\_check}\\
+The final admin cannot leave or be demoted & trigger \texttt{home\_members\_final\_admin}\\
+Logs cannot be edited or deleted & trigger \texttt{control\_requests\_append\_only}\\
+A user with switch history cannot be deleted & foreign key, \texttt{ON DELETE RESTRICT}\\
+General users see only their own log & RLS policy \texttt{control\_requests\_read}\\
+General users see and control only granted rooms & RLS on \texttt{rooms} and \texttt{can\_use\_room()} in every control function\\
+A room grant stays inside the member's home & composite foreign keys on \texttt{room\_access}\\
+\bottomrule
+\end{tabularx}
+
+\section{Working software}
+
+\begin{Verbatim}
+cd "smart_home_control"
+tool/demo.sh fresh      # reset demo data, open the app and the Live SQL terminal
+tool/demo.sh sql        # open the Live SQL viewer in a terminal
+tool/demo.sh queries    # run every query in tool/final_demo_queries.sql
+\end{Verbatim}
+
+What the Live SQL terminal prints when toggling an appliance:
+\begin{Verbatim}
+--------------------------------------------------------------------
+13:52:10   Switch appliance ON / OFF (ACID transaction)   (amina@example.com)
+
+  -- Checks room access, locks the switch FOR UPDATE, inserts 1 row into
+     control_requests, and updates switches.last_confirmed_state together.
+
+  SELECT request_appliance(p_appliance_id => 2, p_state => 'OFF');
+
+  Result: OK  returned 10
+\end{Verbatim}
+
+\end{document}

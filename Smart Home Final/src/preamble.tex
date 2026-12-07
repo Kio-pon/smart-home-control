@@ -1,0 +1,115 @@
+\usepackage[a4paper,textwidth=148mm,hmarginratio=1:1,top=22mm,bottom=24mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.95]
+\usepackage{amsmath,mathtools}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\linespread{1.09}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots,fillbetween}
+\usetikzlibrary{arrows.meta,positioning,shapes,shapes.geometric,calc,decorations.pathreplacing,patterns,fit,backgrounds}
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs,tabularx,longtable,array,multirow}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[fit]{truncate}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{multicol}
+\usepackage{adjustbox}
+
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\allowdisplaybreaks
+
+% ---------- colours ----------
+\definecolor{acc}{HTML}{1A2332}
+\definecolor{acc2}{HTML}{1F7A7A}
+\definecolor{good}{HTML}{2E7D32}
+\definecolor{bad}{HTML}{C62828}
+\definecolor{warn}{HTML}{E65100}
+\definecolor{sig}{HTML}{0D47A1}
+\definecolor{sig2}{HTML}{AD1457}
+\definecolor{grid}{HTML}{B0BEC5}
+\definecolor{paleblue}{HTML}{EAF5F4}
+\definecolor{palegreen}{HTML}{EAF6EA}
+\definecolor{palered}{HTML}{FDECEA}
+\definecolor{paleyel}{HTML}{FFF8E1}
+\definecolor{palegrey}{HTML}{F2F4F7}
+\definecolor{sirframe}{HTML}{1A2332}
+\definecolor{sirback}{HTML}{EEF1F6}
+\definecolor{meta}{HTML}{4B5563}
+\definecolor{seafoam}{HTML}{A8DADC}
+
+% ---------- headings ----------
+\titleformat{\section}{\sffamily\Large\bfseries\color{acc}}{\thesection}{0.6em}{}[{\color{acc}\titlerule[1pt]}]
+\titleformat{\subsection}{\sffamily\large\bfseries\color{acc2}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{acc}}{}{0em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\headrule}{{\color{seafoam}\hrule height\headrulewidth}}
+\fancyhead[L]{\small\sffamily\color{meta}CS 355 Final Demo, Group 1}
+\fancyhead[R]{\small\sffamily\color{meta}\truncate{0.58\headwidth}{\rightmark}}
+\fancyfoot[C]{\small\sffamily\color{meta}\thepage}
+
+
+% ---------- step-by-step solutions ----------
+% \step{what this step does}  numbered heading, counter restarts in every box
+% \why{reason}               grey reason in the right column of an align*
+\newcounter{stp}
+\newcommand{\resetsteps}{\setcounter{stp}{0}}
+\newcommand{\step}[1]{\refstepcounter{stp}\par\addvspace{6pt}\noindent{\sffamily\small\bfseries\color{acc2}Step~\thestp.}\enspace{\sffamily\small\bfseries\color{acc}#1}\par\nobreak\smallskip}
+\newcommand{\why}[1]{\text{\small\sffamily\color{meta}#1}}
+\newcommand{\given}[1]{\par\noindent{\sffamily\small\bfseries\color{meta}Given.}\enspace #1\par}
+\newcommand{\goal}[1]{\par\noindent{\sffamily\small\bfseries\color{meta}Find.}\enspace #1\par}
+
+% ---------- boxes ----------
+\newtcolorbox{formula}[1][Formulas]{enhanced,breakable,colback=paleblue,colframe=acc2,fonttitle=\sffamily\bfseries\small,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt,before upper=\resetsteps}
+\newtcolorbox{trap}[1][Trap]{enhanced,breakable,colback=palered,colframe=bad,fonttitle=\sffamily\bfseries\small,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt,before upper=\resetsteps}
+\newtcolorbox{sir}[1][Sir's example]{enhanced,breakable,colback=sirback,colframe=sirframe,fonttitle=\sffamily\bfseries\small,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt,before upper=\resetsteps}
+\newtcolorbox{tip}[1][Exam tip]{enhanced,breakable,colback=paleyel,colframe=warn,fonttitle=\sffamily\bfseries\small,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt,before upper=\resetsteps}
+\newtcolorbox{idea}[1][The idea]{enhanced,breakable,colback=palegrey,colframe=acc!70,fonttitle=\sffamily\bfseries\small,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt,before upper=\resetsteps}
+\newtcolorbox{question}[1]{enhanced,breakable,colback=white,colframe=acc,fonttitle=\sffamily\bfseries\small,title={#1},boxrule=0.7pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt,before upper=\resetsteps}
+\newtcolorbox{answer}[1][Solution]{enhanced,breakable,colback=palegreen!45,colframe=good!80!black,fonttitle=\sffamily\bfseries\small,title={#1},boxrule=0.5pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt,before upper=\resetsteps}
+
+\newcommand{\ans}[1]{\textbf{\color{good!60!black}#1}}
+\newcommand{\key}[1]{\textbf{\color{acc}#1}}
+\newcommand{\bad}[1]{\textbf{\color{bad}#1}}
+\newcommand{\src}[1]{{\sffamily\footnotesize\color{meta}[#1]}}
+
+% ---------- maths ----------
+\newcommand{\E}{\mathbb{E}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Bias}{Bias}
+\DeclareMathOperator{\MSE}{MSE}
+\DeclareMathOperator{\MMSE}{MMSE}
+\newcommand{\hth}{\hat\theta}
+\newcommand{\Xb}{\overline{X}}
+\newcommand{\Yb}{\overline{Y}}
+\newcommand{\muh}[1]{\widehat{\mu}_{#1}}
+\newcommand{\sumi}{\sum_{i=1}^{n}}
+\newcommand{\prodi}{\prod_{i=1}^{n}}
+\newcommand{\lik}{\operatorname{lik}}
+\newcommand{\Xh}{\widehat{X}}
+\newcommand{\Xt}{\widetilde{X}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ML}{_{\mathrm{ML}}}
+\newcommand{\MoM}{_{\mathrm{MoM}}}
+\newcommand{\boxans}[1]{\boxed{\,#1\,}}
+\newcommand{\mans}[1]{{\color{good!60!black}#1}}
+\providecommand{\blacksquare}{\mdlgblksquare}
+\setlength{\emergencystretch}{2.5em}
+\usepackage{fancyvrb}\fvset{fontsize=\footnotesize,frame=leftline,framerule=0.6pt,rulecolor=\color{acc2},xleftmargin=4pt}
